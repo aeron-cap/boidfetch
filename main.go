@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"math/rand"
@@ -12,11 +13,28 @@ import (
 const (
 	infoAreaWidth    = 67
 	defaultBoidCount = 100
+	defaultFPS       = 30
+	maxBoids         = 1000
 	minWidth         = 80
 	minHeight        = 10
 )
 
 func main() {
+	boidCount := flag.Int("n", defaultBoidCount, "starting number of boids")
+	flag.IntVar(boidCount, "boids", defaultBoidCount, "starting number of boids (same as -n)")
+	fps := flag.Int("fps", defaultFPS, "simulation frames per second")
+	flag.Parse()
+
+	switch {
+	case *boidCount < 0:
+		*boidCount = 0
+	case *boidCount > maxBoids:
+		*boidCount = maxBoids
+	}
+	if *fps < 1 {
+		*fps = defaultFPS
+	}
+
 	screen, err := tcell.NewScreen()
 	if err != nil {
 		log.Fatalf("Failed to create screen: %v", err)
@@ -38,7 +56,7 @@ func main() {
 	}
 
 	var flock []*Boid
-	for range defaultBoidCount {
+	for range *boidCount {
 		b := &Boid{
 			Position: Vector2D{X: rand.Float64() * float64(spawnWidth), Y: rand.Float64() * float64(height)},
 			Velocity: Vector2D{X: (rand.Float64() * 2) - 1, Y: (rand.Float64() * 2) - 1},
@@ -54,7 +72,7 @@ func main() {
 		}
 	}()
 
-	ticker := time.NewTicker(time.Second / 30)
+	ticker := time.NewTicker(time.Second / time.Duration(*fps))
 	defer ticker.Stop()
 
 	hasUi := true
@@ -79,7 +97,7 @@ func main() {
 
 				if ev.Key() == tcell.KeyRune && ev.Rune() == 'r' {
 					flock = nil
-					for range defaultBoidCount {
+					for range *boidCount {
 						b := &Boid{
 							Position: Vector2D{X: rand.Float64() * float64(boidPaneWidth), Y: rand.Float64() * float64(height)},
 							Velocity: Vector2D{X: (rand.Float64() * 2) - 1, Y: (rand.Float64() * 2) - 1},
@@ -100,7 +118,7 @@ func main() {
 					continue
 				}
 
-				if len(flock) >= 1000 {
+				if len(flock) >= maxBoids {
 					continue
 				}
 				
