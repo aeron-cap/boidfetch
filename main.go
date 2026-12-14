@@ -9,7 +9,10 @@ import (
 	"github.com/gdamore/tcell/v2"
 )
 
-const infoAreaWidth = 67
+const (
+	infoAreaWidth    = 67
+	defaultBoidCount = 100
+)
 
 func main() {
 	screen, err := tcell.NewScreen()
@@ -28,7 +31,7 @@ func main() {
 	boidPaneWidth := width - infoAreaWidth 
 
 	var flock []*Boid
-	for range 100 {
+	for range defaultBoidCount {
 		b := &Boid{
 			Position: Vector2D{X: rand.Float64() * float64(boidPaneWidth), Y: rand.Float64() * float64(height)},
 			Velocity: Vector2D{X: (rand.Float64() * 2) - 1, Y: (rand.Float64() * 2) - 1},
@@ -60,7 +63,7 @@ func main() {
 
 				if ev.Key() == tcell.KeyRune && ev.Rune() == 'r' {
 					flock = nil
-					for range 10 {
+					for range defaultBoidCount {
 						b := &Boid{
 							Position: Vector2D{X: rand.Float64() * float64(boidPaneWidth), Y: rand.Float64() * float64(height)},
 							Velocity: Vector2D{X: (rand.Float64() * 2) - 1, Y: (rand.Float64() * 2) - 1},
