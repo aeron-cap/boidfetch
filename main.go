@@ -57,6 +57,9 @@ func main() {
 	ticker := time.NewTicker(time.Second / 30)
 	defer ticker.Stop()
 
+	infoTicker := time.NewTicker(dynamicInfoRefresh)
+	defer infoTicker.Stop()
+
 	hasUi := true
 	paused := false
 
@@ -124,6 +127,9 @@ func main() {
 					flock = append(flock, newBoid)
 				}
 			}
+
+		case <-infoTicker.C:
+			RefreshDynamicInfo(info)
 
 		case <-ticker.C:
 			screen.Clear()
