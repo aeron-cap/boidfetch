@@ -58,6 +58,7 @@ func main() {
 	defer ticker.Stop()
 
 	hasUi := true
+	paused := false
 
 	for {
 		select {
@@ -66,6 +67,14 @@ func main() {
 			case *tcell.EventKey:
 				if ev.Key() == tcell.KeyEscape || ev.Key() == tcell.KeyCtrlC {
 					return
+				}
+
+				if ev.Key() == tcell.KeyRune && (ev.Rune() == 'q' || ev.Rune() == 'Q') {
+					return
+				}
+
+				if ev.Key() == tcell.KeyRune && (ev.Rune() == 'p' || ev.Rune() == 'P' || ev.Rune() == ' ') {
+					paused = !paused
 				}
 
 				if ev.Key() == tcell.KeyRune && ev.Rune() == 'r' {
@@ -139,8 +148,10 @@ func main() {
 				if b.IsDead {
 					continue
 				}
-				
-				b.Update(boidPaneWidth, height, flock)
+
+				if !paused {
+					b.Update(boidPaneWidth, height, flock)
+				}
 				b.Draw(screen)
 			}
 
@@ -157,8 +168,11 @@ func main() {
 			if hasUi {
 				uiStyle := tcell.StyleDefault.Foreground(tcell.ColorYellow)
 				count := fmt.Sprintf("Normal Boids: %v | Predators: %v", getNormalCount(flock), len(flock)-getNormalCount(flock))
+				if paused {
+					count += " | PAUSED"
+				}
 				DrawText(screen, 1, 0, uiStyle, count)
-				controls := "Left Click: Spawn Boid | Right Click: Spawn Predator | Esc: Quit | r: Reset | h: hide ui"
+				controls := "Left Click: Spawn Boid | Right Click: Spawn Predator | space: Pause | r: Reset | h: hide ui | q: Quit"
 				DrawText(screen, 1, height - 1, uiStyle, controls)
 			}
 
