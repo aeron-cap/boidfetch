@@ -121,7 +121,7 @@ func (b *Boid) Separation(flock []*Boid) Vector2D {
 	total := 0
 
 	for _, other := range flock {
-		if b == other {
+		if b == other || other.IsDead {
 			continue
 		}
 
@@ -152,7 +152,7 @@ func (b *Boid) Alignment(flock []*Boid) Vector2D {
 	total := 0
 
 	for _, other := range flock {
-		if b == other {
+		if b == other || other.IsDead {
 			continue
 		}
 
@@ -183,7 +183,7 @@ func (b *Boid) Cohesion(flock []*Boid) Vector2D {
 	total := 0
 
 	for _, other := range flock {
-		if b == other {
+		if b == other || other.IsDead {
 			continue
 		}
 
@@ -215,7 +215,7 @@ func (b *Boid) Chase(flock []*Boid) Vector2D {
 	total := 0
 
 	for _, other := range flock {
-		if b == other || other.Type != NormalBoid {
+		if b == other || other.IsDead || other.Type != NormalBoid {
 			continue
 		}
 
@@ -245,7 +245,7 @@ func (b *Boid) Flee(flock []*Boid) Vector2D {
 	total := 0
 
 	for _, other := range flock {
-		if b == other || other.Type != PredatorBoid {
+		if b == other || other.IsDead || other.Type != PredatorBoid {
 			continue
 		}
 
@@ -272,7 +272,7 @@ func (b *Boid) Flee(flock []*Boid) Vector2D {
 
 func (b *Boid) Eat(flock []*Boid) {
 	for _, other := range flock {
-		if b == other || other.Type != NormalBoid {
+		if b == other || other.IsDead || other.Type != NormalBoid {
 			continue
 		}
 
