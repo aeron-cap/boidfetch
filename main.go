@@ -9,7 +9,11 @@ import (
 	"github.com/gdamore/tcell/v2"
 )
 
-const infoAreaWidth = 67
+const (
+	infoAreaWidth = 67
+	minWidth      = 80
+	minHeight     = 10
+)
 
 func main() {
 	screen, err := tcell.NewScreen()
@@ -25,12 +29,17 @@ func main() {
 	info := GatherInfo()
 
 	width, height := screen.Size()
-	boidPaneWidth := width - infoAreaWidth 
+	boidPaneWidth := width - infoAreaWidth
+
+	spawnWidth := boidPaneWidth
+	if spawnWidth < 10 {
+		spawnWidth = 10
+	}
 
 	var flock []*Boid
 	for range 100 {
 		b := &Boid{
-			Position: Vector2D{X: rand.Float64() * float64(boidPaneWidth), Y: rand.Float64() * float64(height)},
+			Position: Vector2D{X: rand.Float64() * float64(spawnWidth), Y: rand.Float64() * float64(height)},
 			Velocity: Vector2D{X: (rand.Float64() * 2) - 1, Y: (rand.Float64() * 2) - 1},
 			Type:     NormalBoid,
 		}
@@ -110,6 +119,21 @@ func main() {
 			screen.Clear()
 			width, height = screen.Size()
 			boidPaneWidth = width - infoAreaWidth
+
+			if width < minWidth || height < minHeight {
+				warnStyle := tcell.StyleDefault.Foreground(tcell.ColorRed).Bold(true)
+				msg := fmt.Sprintf("Terminal too small (%dx%d). Need at least %dx%d.", width, height, minWidth, minHeight)
+				msgX := max(0, width/2-len(msg)/2)
+				DrawText(screen, msgX, height/2, warnStyle, msg)
+				hint := "Resize terminal to continue."
+				hintX := max(0, width/2-len(hint)/2)
+				if height/2+1 < height {
+					DrawText(screen, hintX, height/2+1, tcell.StyleDefault.Foreground(tcell.ColorWhite), hint)
+				}
+				screen.Show()
+				continue
+			}
+
 			for _, b := range flock {
 				if b.IsDead {
 					continue
