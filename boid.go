@@ -63,8 +63,12 @@ func (b *Boid) Update(screenWidth, screenHeight int, flock []*Boid) {
 	}
 
 	b.Velocity = b.Velocity.Add(b.Acceleration)
-	if b.Velocity.Magnitude() > MaxSpeed {
-		b.Velocity = b.Velocity.Normalize().Multiply(MaxSpeed)
+	maxSpeed := MaxSpeed
+	if b.Type == PredatorBoid {
+		maxSpeed = PredatorMaxSpeed
+	}
+	if b.Velocity.Magnitude() > maxSpeed {
+		b.Velocity = b.Velocity.Normalize().Multiply(maxSpeed)
 	}
 
 	b.Position = b.Position.Add(b.Velocity)
