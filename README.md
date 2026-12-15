@@ -37,6 +37,26 @@ cd boidfetch
 go build -o boidfetch .
 ```
 
+To stamp a release version into the binary at build time, pass it via `-ldflags`:
+
+```bash
+go build -ldflags "-X main.version=v0.1.0" -o boidfetch .
+boidfetch --version
+# v0.1.0
+```
+
+Builds without `-ldflags` report `dev`.
+
+### Versioning
+
+`boidfetch` follows [Semantic Versioning](https://semver.org/) and is pre-1.0, so releases are tagged `v0.x.y`:
+
+- Breaking changes bump the minor version (e.g. `v0.1.0` → `v0.2.0`).
+- New features bump the minor version (e.g. `v0.1.0` → `v0.2.0`).
+- Bug fixes bump the patch version (e.g. `v0.1.0` → `v0.1.1`).
+
+The version embedded in a binary (see `-v` / `--version` below) should match its git tag.
+
 ### Releases
 
 Prebuilt binaries for Linux, macOS, and Windows (amd64/arm64) are attached to [GitHub Releases](https://github.com/aeron-cap/boidfetch/releases) as `tar.gz` archives (`.zip` on Windows), with a `checksums.txt` for verification.
@@ -53,6 +73,7 @@ boidfetch -n 200 --fps 60
 | --- | --- | --- |
 | `-n`, `--boids` | 100 | starting number of boids (capped at 1000) |
 | `--fps` | 30 | simulation frames per second |
+| `-v`, `--version` | | print version and exit |
 | `-h`, `--help` | | print usage |
 
 ### Main Features
