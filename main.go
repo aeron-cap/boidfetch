@@ -19,11 +19,21 @@ const (
 	minHeight        = 10
 )
 
+// version is set at build time, e.g. -ldflags "-X main.version=v0.1.0".
+var version = "dev"
+
 func main() {
 	boidCount := flag.Int("n", defaultBoidCount, "starting number of boids")
 	flag.IntVar(boidCount, "boids", defaultBoidCount, "starting number of boids (same as -n)")
 	fps := flag.Int("fps", defaultFPS, "simulation frames per second")
+	showVersion := flag.Bool("version", false, "print version and exit")
+	flag.BoolVar(showVersion, "v", false, "print version and exit (same as --version)")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
 
 	switch {
 	case *boidCount < 0:
