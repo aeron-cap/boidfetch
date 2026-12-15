@@ -57,6 +57,12 @@ Builds without `-ldflags` report `dev`.
 
 The version embedded in a binary (see `-v` / `--version` below) should match its git tag.
 
+### Releases
+
+Prebuilt binaries for Linux, macOS, and Windows (amd64/arm64) are attached to [GitHub Releases](https://github.com/aeron-cap/boidfetch/releases) as `tar.gz` archives (`.zip` on Windows), with a `checksums.txt` for verification.
+
+Note: the system-info panel is Linux-specific — it reads `/proc/uptime`, `/etc/os-release`, and `/proc/meminfo`. On macOS/Windows binaries some lines therefore show `unknown` (or fall back to the OS name).
+
 ### Options
 
 ```bash

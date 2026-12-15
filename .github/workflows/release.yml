@@ -1,0 +1,42 @@
+name: Release
+
+# Cut a release by pushing a semver tag, e.g. `git tag v0.1.0 && git push origin v0.1.0`.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history: GoReleaser needs it for the changelog.
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          # Matches the `go` directive in go.mod (1.25.11).
+          go-version-file: go.mod
+
+      # NOTE: action majors below are pins, not floating latest.
+      # goreleaser-action@v6 is the major that installs GoReleaser v2
+      # (`release --clean` is the v2 CLI syntax; v1 used `--rm-dist`).
+      # Bump these deliberately and re-check the current major of
+      # goreleaser/goreleaser-action (and actions/checkout,
+      # actions/setup-go) at bump time rather than assuming these
+      # stay current.
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: latest
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

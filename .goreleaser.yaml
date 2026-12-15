@@ -1,0 +1,77 @@
+# GoReleaser v2 configuration for boidfetch.
+# Docs: https://goreleaser.com/customization/
+#
+# Releases are cut by pushing a semver git tag (v*), e.g. `v0.1.0`;
+# see .github/workflows/release.yml. The tag version is injected into
+# the binary via -X main.version={{.Version}} (see builds below; the
+# version variable itself is defined in main.go, default "dev").
+version: 2
+
+project_name: boidfetch
+
+builds:
+  - id: boidfetch
+    main: .
+    binary: boidfetch
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - id: default
+    # v2 plural form (`formats` since GoReleaser v2.6; singular
+    # `format` is deprecated in favour of it).
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  # Choice: `git` (local git log) rather than `github`.
+  # `use: github` would call the GitHub API to generate notes and
+  # needs a token/network at release-notes time; `git` derives the
+  # notes purely from local commit history (the workflow checks out
+  # with fetch-depth: 0), so snapshots and `goreleaser check` work
+  # offline with no secrets. Commits are grouped by their
+  # conventional prefixes (feat:/bug:/fix:/chore:).
+  use: git
+  sort: asc
+  groups:
+    - title: Features
+      regexp: '^feat(\([[:word:]]+\))?!?:'
+      order: 0
+    - title: Bug fixes
+      regexp: '^(bug|fix)(\([[:word:]]+\))?!?:'
+      order: 1
+    - title: Chores
+      regexp: '^chore(\([[:word:]]+\))?!?:'
+      order: 2
+    - title: Others
+      regexp: .*
+      order: 999
+  filters:
+    exclude:
+      - '^docs(\([[:word:]]+\))?!?:'
+      - '^Merge '
+      - '^merge:'
+
+release:
+  github:
+    owner: aeron-cap
+    name: boidfetch
