@@ -37,6 +37,18 @@ cd boidfetch
 go build -o boidfetch .
 ```
 
+### Options
+
+```bash
+boidfetch -n 200 --fps 60
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-n`, `--boids` | 100 | starting number of boids (capped at 1000) |
+| `--fps` | 30 | simulation frames per second |
+| `-h`, `--help` | | print usage |
+
 ### Main Features
 - Boid simulation with basic flocking behavior.
 - Real-time rendering in the terminal using tcell.
