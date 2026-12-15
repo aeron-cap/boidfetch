@@ -64,13 +64,13 @@ func osPrettyName() string {
 		if scanner.Err() != nil {
 			continue
 		}
-		
+
 		line := scanner.Text()
 		if strings.HasPrefix(line, "PRETTY_NAME=") {
 			return strings.Trim(strings.TrimPrefix(line, "PRETTY_NAME="), `"`)
 		}
 	}
-	return runtime.GOOS 
+	return runtime.GOOS
 }
 
 func kernelVersion() string {
@@ -86,7 +86,7 @@ func uptime() string {
 	if err != nil {
 		return "unknown"
 	}
-	
+
 	fields := strings.Fields(string(data))
 	if len(fields) == 0 {
 		return "unknown"
@@ -137,13 +137,13 @@ func memInfo() string {
 		}
 		val, _ := strconv.ParseInt(fields[1], 10, 64)
 		switch fields[0] {
-			case "MemTotal:":
+		case "MemTotal:":
 			totalKB = val
-		   case "MemAvailable:":
-	        availableKB = val
+		case "MemAvailable:":
+			availableKB = val
 		}
 	}
-	usedGB := float64(totalKB - availableKB) / 1024 / 1024
+	usedGB := float64(totalKB-availableKB) / 1024 / 1024
 	totalGB := float64(totalKB) / 1024 / 1024
 	return fmt.Sprintf("%.2f GB / %.2f GB", usedGB, totalGB)
 }

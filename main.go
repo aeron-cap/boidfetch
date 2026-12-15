@@ -113,18 +113,18 @@ func main() {
 				if ev.Key() == tcell.KeyRune && ev.Rune() == 'h' {
 					hasUi = !hasUi
 				}
-				
+
 			case *tcell.EventMouse:
 				x, y := ev.Position()
 				button := ev.Buttons()
-				if x > boidPaneWidth{
+				if x > boidPaneWidth {
 					continue
 				}
 
 				if len(flock) >= maxBoids {
 					continue
 				}
-				
+
 				relX := x
 				if button == tcell.Button1 {
 					newBoid := &Boid{
@@ -187,7 +187,7 @@ func main() {
 			}
 			flock = survivors
 
-			drawInfo(screen, info, width - infoAreaWidth, height)
+			drawInfo(screen, info, width-infoAreaWidth, height)
 
 			if hasUi {
 				uiStyle := tcell.StyleDefault.Foreground(tcell.ColorYellow)
@@ -197,7 +197,7 @@ func main() {
 				}
 				DrawText(screen, 1, 0, uiStyle, count)
 				controls := "Left Click: Spawn Boid | Right Click: Spawn Predator | space: Pause | r: Reset | h: hide ui | q: Quit"
-				DrawText(screen, 1, height - 1, uiStyle, controls)
+				DrawText(screen, 1, height-1, uiStyle, controls)
 			}
 
 			screen.Show()
@@ -215,8 +215,8 @@ func drawInfo(screen tcell.Screen, info []InfoLine, width, height int) {
 	}
 
 	for _, line := range info {
-		DrawText(screen, width + 4, row, labelStyle, line.Label)
-		DrawText(screen, width + 16, row, valueStyle, line.Value)
+		DrawText(screen, width+4, row, labelStyle, line.Label)
+		DrawText(screen, width+16, row, valueStyle, line.Value)
 		row++
 	}
 }
@@ -231,7 +231,7 @@ func getNormalCount(flock []*Boid) (normalCount int) {
 	for _, b := range flock {
 		if b.Type == NormalBoid {
 			normalCount++
-		} 
+		}
 	}
 	return
 }
