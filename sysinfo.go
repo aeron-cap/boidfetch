@@ -17,11 +17,8 @@ type InfoLine struct {
 	Value string
 }
 
-// dynamicInfoRefresh controls how often the volatile info lines
-// (uptime, memory) are refreshed while the simulation runs.
 const dynamicInfoRefresh = 3 * time.Second
 
-// dynamicInfo maps a label to the function that produces its current value.
 var dynamicInfo = map[string]func() string{
 	"Uptime": uptime,
 	"Memory": memInfo,
@@ -46,8 +43,7 @@ func GatherInfo() []InfoLine {
 	return lines
 }
 
-// RefreshDynamicInfo re-reads the info lines that change over time.
-// Static lines (host, OS, kernel, ...) are left untouched.
+// RefreshDynamicInfo re-reads the time-varying info lines.
 func RefreshDynamicInfo(lines []InfoLine) {
 	for i := range lines {
 		if fn, ok := dynamicInfo[lines[i].Label]; ok {
