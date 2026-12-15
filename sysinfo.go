@@ -17,6 +17,13 @@ type InfoLine struct {
 	Value string
 }
 
+const dynamicInfoRefresh = 3 * time.Second
+
+var dynamicInfo = map[string]func() string{
+	"Uptime": uptime,
+	"Memory": memInfo,
+}
+
 func GatherInfo() []InfoLine {
 	lines := []InfoLine{}
 
@@ -34,6 +41,15 @@ func GatherInfo() []InfoLine {
 	lines = append(lines, InfoLine{"Memory", memInfo()})
 
 	return lines
+}
+
+// RefreshDynamicInfo re-reads the time-varying info lines.
+func RefreshDynamicInfo(lines []InfoLine) {
+	for i := range lines {
+		if fn, ok := dynamicInfo[lines[i].Label]; ok {
+			lines[i].Value = fn()
+		}
+	}
 }
 
 func osPrettyName() string {
@@ -78,7 +94,7 @@ func uptime() string {
 
 	secs, err := strconv.ParseFloat(fields[0], 64)
 	if err != nil {
-		return "uknown"
+		return "unknown"
 	}
 
 	d := time.Duration(secs) * time.Second
