@@ -1,0 +1,44 @@
+# TEMPLATE ONLY — NOT PUBLISHED. See ../README.md (packaging runbook).
+#
+# This file belongs in a separate AUR repository
+# (ssh://aur@aur.archlinux.org/boidfetch.git), not in this repo. Only
+# PKGBUILD + .SRCINFO are committed to that AUR repo.
+#
+# Blocked by issue #18 (no GoReleaser release tarball / real checksum
+# exists yet) and by issue #17 (the `main.version` variable used in
+# build() below does not exist yet — confirm the name against #17).
+#
+# TODO (release day, once #18 ships):
+#   * Set pkgver to the released version.
+#   * Replace the placeholder sha256sums entry with the real digest of
+#     the release tarball. The all-zeros value is an obvious placeholder,
+#     NOT a real checksum — do not publish it as-is.
+#   * Confirm the source url matches the actual #18 artifact naming.
+#   * Generate .SRCINFO with makepkg before publishing — it must be
+#     generated, never hand-written:
+#         makepkg --printsrcinfo > .SRCINFO
+#     makepkg was not available in the environment where this template
+#     was authored, so no .SRCINFO is included here.
+
+pkgname=boidfetch
+pkgver=0.1.0 # TODO: bump per release (see header comment)
+pkgrel=1
+pkgdesc="Terminal boid simulation with system info, written in Go"
+arch=('x86_64' 'aarch64')
+url="https://github.com/aeron-cap/boidfetch"
+license=('MIT')
+makedepends=(go git)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/aeron-cap/boidfetch/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('0000000000000000000000000000000000000000000000000000000000000000') # TODO: fill per-release via GoReleaser (issue #18) — placeholder, not a real checksum
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    go build -trimpath -ldflags "-X main.version=$pkgver" -o "$pkgname" .
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    install -Dm755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
