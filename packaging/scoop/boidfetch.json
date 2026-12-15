@@ -1,0 +1,18 @@
+{
+    "version": "0.1.0",
+    "description": "Terminal boid simulation with system info, written in Go",
+    "homepage": "https://github.com/aeron-cap/boidfetch",
+    "license": "MIT",
+    "url": "https://github.com/aeron-cap/boidfetch/releases/download/v0.1.0/boidfetch_Windows_x86_64.zip",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bin": [
+        "boidfetch.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/aeron-cap/boidfetch"
+    },
+    "autoupdate": {
+        "url": "https://github.com/aeron-cap/boidfetch/releases/download/v$version/boidfetch_Windows_x86_64.zip"
+    },
+    "notes": "TEMPLATE ONLY - NOT PUBLISHED. Prepared in-repo for issue #19, blocked by #18 (GoReleaser releases) and #17 (-v / version var). TODO release-day: version is a placeholder (0.1.0), url's artifact name must be aligned with what #18 actually publishes, and hash is an all-zeros PLACEHOLDER, not a real checksum - replace with the real digest from the first release before copying this manifest into a Scoop bucket. See packaging/README.md in the boidfetch repo."
+}
