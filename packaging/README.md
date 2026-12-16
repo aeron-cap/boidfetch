@@ -123,9 +123,13 @@ Run when these templates were added, on the machine that authored them:
 - `python3 -c 'import json; json.load(...)'` on
   `packaging/scoop/boidfetch.json` — **ran, OK** (valid JSON; placeholder
   values not verified against any release, because none exists).
-- `ruby -c packaging/homebrew/boidfetch.rb` — **NOT run: `ruby` is not
-  installed** on that machine. Run it (and `brew audit`) before
-  publishing the formula.
+- `ruby -c packaging/homebrew/boidfetch.rb` — **ran 2026-12-16 via mise
+  (`mise exec ruby@latest`, ruby 4.0.10): Syntax OK.** Also verified
+  against the real v0.1.0 linux/amd64 tarball: sha256 matches the formula,
+  binary is at the archive root, and `boidfetch -v` prints `0.1.0`
+  (the formula test asserts this). Still NOT done: `brew audit` /
+  `brew install` — no Homebrew on that machine; run on a Mac/Linux
+  machine with Homebrew before relying on the tap.
 - `makepkg --printsrcinfo` — **NOT run: `makepkg` is not available**
   (non-Arch machine), so **no `.SRCINFO` was generated**. Per the
   checklist, generate it on an Arch machine at publish time; do not
