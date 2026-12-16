@@ -1,27 +1,23 @@
-# TEMPLATE ONLY — NOT PUBLISHED. See ../README.md (packaging runbook).
-#
 # This file belongs in a separate AUR repository
 # (ssh://aur@aur.archlinux.org/boidfetch.git), not in this repo. Only
 # PKGBUILD + .SRCINFO are committed to that AUR repo.
 #
-# Blocked by issue #18 (no GoReleaser release tarball / real checksum
-# exists yet) and by issue #17 (the `main.version` variable used in
-# build() below does not exist yet — confirm the name against #17).
+# v0.1.0 is released (#17/#18 landed): pkgver and sha256sums below are the
+# real values for git tag v0.1.0 (source archive digest verified by
+# downloading it; re-verify per release, GitHub archives can change).
 #
-# TODO (release day, once #18 ships):
-#   * Set pkgver to the released version.
-#   * Replace the placeholder sha256sums entry with the real digest of
-#     the release tarball. The all-zeros value is an obvious placeholder,
-#     NOT a real checksum — do not publish it as-is.
-#   * Confirm the source url matches the actual #18 artifact naming.
-#   * Generate .SRCINFO with makepkg before publishing — it must be
-#     generated, never hand-written:
+# Remaining before publishing (maintainer-only, needs an Arch machine):
+#   * Generate .SRCINFO with makepkg — it must be generated, never
+#     hand-written:
 #         makepkg --printsrcinfo > .SRCINFO
-#     makepkg was not available in the environment where this template
-#     was authored, so no .SRCINFO is included here.
+#     makepkg is not available on the dev VM used to prepare this, so no
+#     .SRCINFO is included here yet.
+#   * Test with a clean build (makepkg -si / clean chroot), then commit
+#     PKGBUILD + .SRCINFO to the AUR repo and push with the maintainer's
+#     AUR account.
 
 pkgname=boidfetch
-pkgver=0.1.0 # TODO: bump per release (see header comment)
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Terminal boid simulation with system info, written in Go"
 arch=('x86_64' 'aarch64')
@@ -29,7 +25,7 @@ url="https://github.com/aeron-cap/boidfetch"
 license=('MIT')
 makedepends=(go git)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/aeron-cap/boidfetch/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0000000000000000000000000000000000000000000000000000000000000000') # TODO: fill per-release via GoReleaser (issue #18) — placeholder, not a real checksum
+sha256sums=('85ba51a2615cc7138d7a1f581c23d4898e4484ecf19e2f75d7c92580d961fb35')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
