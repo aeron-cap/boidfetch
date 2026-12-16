@@ -1,33 +1,18 @@
-## Boids implementation written in Go + Sysinfo fetching
+# boidfetch
 
-- Fetches system information.
-- This uses the tcell library for terminal rendering.
-- The mini project was developed for learning purposes and to explore the Go programming language.
+A terminal boids flocking simulation with live system info, written in Go.
 
-### Installation
-Requires [Go](https://go.dev/dl/) 1.25 or later.
+<img width="1358" height="792" alt="boidfetch demo" src="https://github.com/user-attachments/assets/41f5eaa2-944c-45c9-867d-e72261358d5d" />
 
-```bash
-go install github.com/aeron-cap/boidfetch@latest
-```
+## Features
 
-This builds the binary and places it in `$GOBIN` (or `$GOPATH/bin` if `$GOBIN` isn't set). Make sure that directory is on your `PATH`:
+- Flocking behavior: separation, alignment, and cohesion
+- Predator/prey dynamics — predators chase, boids flee
+- Spawn boids and predators with mouse clicks
+- Live system info panel (user, OS, kernel, uptime, memory, and more)
+- Real-time rendering in the terminal using [tcell](https://github.com/gdamore/tcell)
 
-```bash
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
-
-Add that line to your `~/.bashrc` (or `~/.zshrc`) to make it persistent, then reload:
-
-```bash
-source ~/.bashrc
-```
-
-Verify it's installed:
-
-```bash
-boidfetch
-```
+## Installation
 
 ### Homebrew (macOS/Linux)
 
@@ -36,43 +21,21 @@ brew tap aeron-cap/tap
 brew install boidfetch
 ```
 
-Prebuilt binaries from the [Homebrew tap](https://github.com/aeron-cap/homebrew-tap) (sourced from GitHub Releases). On macOS/Windows the system-info panel is Linux-specific, so some lines may show `unknown`.
+### Go
 
-### Building from source
-
-```bash
-git clone https://github.com/aeron-cap/boidfetch.git
-cd boidfetch
-go build -o boidfetch .
-```
-
-To stamp a release version into the binary at build time, pass it via `-ldflags`:
+Requires [Go](https://go.dev/dl/) 1.25 or later:
 
 ```bash
-go build -ldflags "-X main.version=v0.1.0" -o boidfetch .
-boidfetch --version
-# v0.1.0
+go install github.com/aeron-cap/boidfetch@latest
 ```
 
-Builds without `-ldflags` report `dev`.
+Make sure `$(go env GOPATH)/bin` is on your `PATH`, then run `boidfetch`.
 
-### Versioning
+Prebuilt binaries for Linux, macOS, and Windows are on
+[GitHub Releases](https://github.com/aeron-cap/boidfetch/releases), with a
+`checksums.txt` for verification.
 
-`boidfetch` follows [Semantic Versioning](https://semver.org/) and is pre-1.0, so releases are tagged `v0.x.y`:
-
-- Breaking changes bump the minor version (e.g. `v0.1.0` → `v0.2.0`).
-- New features bump the minor version (e.g. `v0.1.0` → `v0.2.0`).
-- Bug fixes bump the patch version (e.g. `v0.1.0` → `v0.1.1`).
-
-The version embedded in a binary (see `-v` / `--version` below) should match its git tag.
-
-### Releases
-
-Prebuilt binaries for Linux, macOS, and Windows (amd64/arm64) are attached to [GitHub Releases](https://github.com/aeron-cap/boidfetch/releases) as `tar.gz` archives (`.zip` on Windows), with a `checksums.txt` for verification.
-
-Note: the system-info panel is Linux-specific — it reads `/proc/uptime`, `/etc/os-release`, and `/proc/meminfo`. On macOS/Windows binaries some lines therefore show `unknown` (or fall back to the OS name).
-
-### Options
+## Usage
 
 ```bash
 boidfetch -n 200 --fps 60
@@ -85,20 +48,34 @@ boidfetch -n 200 --fps 60
 | `-v`, `--version` | | print version and exit |
 | `-h`, `--help` | | print usage |
 
-### Main Features
-- Boid simulation with basic flocking behavior.
-- Real-time rendering in the terminal using tcell.
-- Configurable parameters for boid behavior (e.g., separation, alignment, cohesion) (in code, i wont be doing args type for configuration yet).
-- Predator and prey dynamics.
-- Can add new boids/predators using mouse clicks.
+| Key / click | Action |
+| --- | --- |
+| Left click | spawn boid |
+| Right click | spawn predator |
+| `space` / `p` | pause / resume |
+| `r` | reset flock |
+| `h` | toggle UI |
+| `q` / `Esc` | quit |
 
-### Future
-- Performance improvements for larger flocks.
-- More system info to display.
-- Implement a different rendering option in the terminal for smoother movement and better visuals.
+## Building from source
 
-### Contributing
-- Feel free to contribute by making a PR~
+```bash
+git clone https://github.com/aeron-cap/boidfetch.git
+cd boidfetch
+go build -o boidfetch .
+```
+
+Stamp a release version with `-ldflags "-X main.version=v0.1.0"` (unstamped
+builds report `dev`).
+
+Releases follow pre-1.0 [SemVer](https://semver.org/): tags are `v0.x.y`;
+breaking changes and new features bump the minor, fixes bump the patch.
+
+## Notes
+
+- The system-info panel is Linux-specific (`/proc/uptime`, `/etc/os-release`,
+  `/proc/meminfo`), so on macOS/Windows some lines show `unknown`.
+- Written as a small learning project to explore Go. PRs welcome.
 
 ```
            \\
@@ -108,6 +85,3 @@ ___(())____V_/_____ birb
    ||      ||
            ||
 ```
-
-### Demo
-<img width="1358" height="792" alt="boidfetch" src="https://github.com/user-attachments/assets/41f5eaa2-944c-45c9-867d-e72261358d5d" />
