@@ -1,10 +1,13 @@
 # Packaging templates (issue #19) — maintainer runbook
 
-> **Status: TEMPLATE ONLY. Nothing in this directory is published.**
-> No Homebrew tap, AUR package, or Scoop bucket exists for boidfetch yet,
-> and no versions, checksums, or hashes in these files are real. Every
-> version and digest below is an obvious placeholder to be replaced on
-> release day (see the checklist).
+> **Status (2026-12-16): v0.1.0 released; Homebrew tap published.**
+> - GitHub Release `v0.1.0` exists with real artifacts + `checksums.txt`;
+>   all versions/hashes below are filled from it (no placeholders left).
+> - Homebrew: published in `aeron-cap/homebrew-tap` (`Formula/boidfetch.rb`).
+> - AUR: `PKGBUILD` ready with real values; still needs `makepkg
+>   --printsrcinfo > .SRCINFO` + push from the maintainer's AUR account
+>   (makepkg is unavailable on the dev VM).
+> - Scoop: manifest ready; bucket not created yet (publish on demand).
 
 ## Why these are only templates (blocked chain)
 
@@ -94,7 +97,8 @@ because the template exists.
    (and the version inside the Scoop `url`) to the released version;
    replace every all-zeros digest with the real one. Remove the TODO
    comments/notes when the values are real.
-4. **Homebrew:** copy `boidfetch.rb` to `Formula/boidfetch.rb` in
+4. **Homebrew:** [done for v0.1.0] copy `boidfetch.rb` to
+   `Formula/boidfetch.rb` in
    `aeron-cap/homebrew-tap`, audit/test it (`brew audit`, `brew test`)
    on a machine with Homebrew, commit and push the tap repo, then smoke
    test `brew install aeron-cap/tap/boidfetch`.

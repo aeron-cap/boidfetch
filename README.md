@@ -29,6 +29,15 @@ Verify it's installed:
 boidfetch
 ```
 
+### Homebrew (macOS/Linux)
+
+```bash
+brew tap aeron-cap/tap
+brew install boidfetch
+```
+
+Prebuilt binaries from the [Homebrew tap](https://github.com/aeron-cap/homebrew-tap) (sourced from GitHub Releases). On macOS/Windows the system-info panel is Linux-specific, so some lines may show `unknown`.
+
 ### Building from source
 
 ```bash
